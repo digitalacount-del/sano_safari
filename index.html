@@ -299,7 +299,11 @@
     <!-- カメラ・VR視点 -->
     <!-- ============================== -->
     <a-entity position="0 1.6 5">
-      <a-camera wasd-controls look-controls>
+      <a-camera wasd-controls movement-controls>
+		  <a-entity id="ctlL" >
+            </a-entity>
+            <a-entity id="ctlR">
+            </a-entity>
       </a-camera>
     </a-entity>
 
