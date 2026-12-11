@@ -1,1 +1,319 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safari Park VR</title>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+</head>
+
+<body>
+  <a-scene>
+
+    <!-- ============================== -->
+    <!-- GLTFモデル用アセット -->
+    <!-- 後から src にモデルのパスを設定 -->
+    <!-- ============================== -->
+    <a-assets>
+      <a-asset-item
+        id="safari-model-01"
+        src="safari/car.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="safari-model-02"
+        src="safari/crocodile.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="safari-model-03"
+        src="safari/elephant.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-04"
+        src="safari/kaba.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-05"
+        src="safari/kirin.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-06"
+        src="safari/kyouryu.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-07"
+        src="safari/michi.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-08"
+        src="safari/panda.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-09"
+        src="safari/sai.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-10"
+        src="safari/tiger.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-11"
+        src="safari/tori.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-12"
+        src="safari/uma.glb">
+      </a-asset-item>
+
+
+<a-asset-item
+        id="safari-model-13"
+        src="safari/himawari.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-14"
+        src="safari/iwa.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-15"
+        src="safari/kumo.glb">
+      </a-asset-item>
+
+<a-asset-item
+        id="safari-model-16"
+        src="safari/ki.glb">
+      </a-asset-item>
+
+</a-assets>
+
+
+
+    <!-- ============================== -->
+    <!-- 広いフィールド（床） -->
+    <!-- ============================== -->
+    <a-plane
+      position="0 0 0"
+      rotation="-90 0 0"
+      width="500"
+      height="500"
+      color="#6B8E45"
+      roughness="1">
+    </a-plane>
+
+
+    <!-- ============================== -->
+    <!-- Safari Park GLTF Models -->
+    <!-- モデルの配置位置は後から調整可能 -->
+    <!-- ============================== -->
+
+
+<a-gltf-model
+  id="safari-object-01"
+  src="#safari-model-01"
+  position="-4 0 -10.5"
+  rotation="0 -45 0"
+  scale="2 2 2"
+  animation__move="property: position; from: -4 0 -10.5; to: 4 0 -18; dur: 5000; dir: alternate; loop: true; easing: easeInOutSine"
+  animation__sway="property: rotation; from: 0 -45 0; to: 0 -50 0; dur: 2500; dir: alternate; loop: true; easing: easeInOutSine">
+</a-gltf-model>
+
+<!-- crocodile：ゆっくり体を揺らす -->
+<a-gltf-model
+  id="safari-object-02"
+  src="#safari-model-02"
+  position="0 0 -25"
+  rotation="0 0 0"
+  scale="2 2 2"
+  animation__move="property: position; from: 0 0 -25; to: 0 0.12 -25; dur: 2500; dir: alternate; loop: true; easing: easeInOutSine"
+  animation__sway="property: rotation; from: 0 20 0; to: 0 0 4; dur: 3000; dir: alternate; loop: true">
+</a-gltf-model>
+
+<!-- elephant：体を上下に揺らす -->
+<a-gltf-model
+  id="safari-object-03"
+  src="#safari-model-03"
+  position="1 0 -35"
+  rotation="0 0 0"
+  scale="2 2 2"
+  animation__move="property: position; from: 1 0 -35; to: 1 0.18 -35; dur: 2000; dir: alternate; loop: true; easing: easeInOutSine"
+  animation__sway="property: rotation; from: 0 -30 0; to: 0 0 3; dur: 3500; dir: alternate; loop: true">
+</a-gltf-model>
+
+<!-- hippo：ゆったり上下 -->
+<a-gltf-model
+  id="safari-object-04"
+  src="#safari-model-04"
+  position="7 0 -14"
+  rotation="0 0 0"
+  scale="2 2 2"
+  animation__move="property: position; from: 7 0 -14; to: 7 0.15 -14; dur: 2800; dir: alternate; loop: true"
+  animation__sway="property: rotation; from: 0 0 0; to: 0 0 -3; dur: 4000; dir: alternate; loop: true">
+</a-gltf-model>
+
+<!-- giraffe：首を伸ばすような動き -->
+<a-gltf-model
+  id="safari-object-05"
+  src="#safari-model-05"
+  position="-8 0 -17"
+  rotation="0 -80 0"
+  scale="3 3 3"
+  animation__move="property: position; from: -8 0.5 -17; to: -8 0.2 -17; dur: 3000; dir: alternate; loop: true"
+  animation__sway="property: rotation; from: 0 -80 0; to: 0 -75 0; dur: 4000; dir: alternate; loop: true">
+</a-gltf-model>
+
+<!-- dinosaur：前後に揺れる -->
+<a-gltf-model
+  id="safari-object-06"
+  src="#safari-model-06"
+  position="25 0 -14"
+  rotation="0 75 0"
+  scale="3 3 3"
+  animation__move="property: position; from: 25 0 -14; to: 25 0.2 -14; dur: 1800; dir: alternate; loop: true"
+  animation__sway="property: rotation; from: 0 75 0; to: 0 85 0; dur: 2500; dir: alternate; loop: true">
+</a-gltf-model>
+
+<!-- road：動かさない -->
+<a-gltf-model
+  id="safari-object-07"
+  src="#safari-model-07"
+  position="-4 0 -11"
+  rotation="0 45 0"
+  scale="20 1 3">
+</a-gltf-model>
+
+<!-- panda：左右に揺れる -->
+<a-gltf-model
+  id="safari-object-08"
+  src="#safari-model-08"
+  position="15 0 -10"
+  rotation="0 200 0"
+  scale="3 3 3"
+  animation__move="property: position; from: 15 0 -10; to: 15 0.12 -10; dur: 2200; dir: alternate; loop: true"
+  animation__sway="property: rotation; from: 0 200 0; to: 0 210 0; dur: 3000; dir: alternate; loop: true">
+</a-gltf-model>
+
+<!-- rhino：歩くように前後移動 -->
+<a-gltf-model
+  id="safari-object-09"
+  src="#safari-model-09"
+  position="18 0 -17"
+  rotation="0 200 0"
+  scale="2.5 2.5 2.5"
+  animation__move="property: position; from: 18 0 -17; to: 18 0 -18; dur: 3500; dir: alternate; loop: true"
+  animation__sway="property: rotation; from: 0 200 0; to: 0 205 0; dur: 1800; dir: alternate; loop: true">
+</a-gltf-model>
+
+<!-- tiger：歩くように前後移動 -->
+<a-gltf-model
+  id="safari-object-10"
+  src="#safari-model-10"
+  position="-13 0 -13"
+  rotation="0 -80 0"
+  scale="2 2 2"
+  animation__move="property: position; from: -13 0 -13; to: -13 0 -14.5; dur: 4000; dir: alternate; loop: true"
+  animation__sway="property: rotation; from: 0 -80 0; to: 0 -85 0; dur: 2000; dir: alternate; loop: true">
+</a-gltf-model>
+
+<!-- bird：空中を飛ぶように上下移動 -->
+<a-gltf-model
+  id="safari-object-11"
+  src="#safari-model-11"
+  position="15 8 -15"
+  rotation="10 0 10"
+  scale="2 2 2"
+  animation__move="property: position; from: 15 8 -15; to: 15 9 -15; dur: 1200; dir: alternate; loop: true; easing: easeInOutSine"
+  animation__sway="property: rotation; from: 10 0 10; to: 10 0 -10; dur: 1200; dir: alternate; loop: true">
+</a-gltf-model>
+
+<!-- horse：軽快に上下移動 -->
+<a-gltf-model
+  id="safari-object-12"
+  src="#safari-model-12"
+  position="8 0 -8"
+  rotation="0 0 0"
+  scale="2.5 2.5 2.5"
+  animation__move="property: position; from: 8 0 -8; to: 8 0.2 -8; dur: 650; dir: alternate; loop: true"
+  animation__sway="property: rotation; from: 0 0 0; to: 0 0 3; dur: 1300; dir: alternate; loop: true">
+</a-gltf-model>
+
+
+<!-- himawari：軽快に上下移動 -->
+<a-gltf-model
+  id="safari-object-13"
+  src="#safari-model-13"
+  position="1 1 1"
+  rotation="0 45 0"
+  scale="1 1 1"
+  animation__move="property: position; from: 8 0 -8; to: 8 0.2 -8; dur: 650; dir: alternate; loop: true"
+  animation__sway="property: rotation; from: 0 250 0; to: 0 0 3; dur: 1300; dir: alternate; loop: true">
+</a-gltf-model>
+
+
+<!-- iwa : -->
+<a-gltf-model
+  id="safari-object-14"
+  src="#safari-model-14"
+  position="-12 0 -30"
+  rotation="0 0 0"
+  scale="5 5 5">
+</a-gltf-model>
+
+
+<!-- kumo : -->
+<a-gltf-model
+  id="safari-object-15"
+  src="#safari-model-15"
+  position="10 10 -35"
+  rotation="0 0 0"
+  scale="2.5 2.5 2.5">
+</a-gltf-model>
+
+<!-- ki : -->
+<a-gltf-model
+  id="safari-object-16"
+  src="#safari-model-16"
+  position="25 0 -20"
+  rotation="0 0 0"
+  scale="3 3 3">
+</a-gltf-model>
+
+
+
+    <!-- ============================== -->
+    <!-- カメラ・VR視点 -->
+    <!-- ============================== -->
+    <a-entity position="0 1.6 5">
+      <a-camera wasd-controls look-controls>
+      </a-camera>
+    </a-entity>
+
+    <!-- ライト -->
+    <a-entity
+      light="type: ambient; intensity: 0.8">
+    </a-entity>
+
+    <a-entity
+      light="type: directional; intensity: 1"
+      position="-10 20 10">
+    </a-entity>
+
+	<a-sky color="#87ceed"></a-sky>
+
+  </a-scene>
+</body>
+</html>
